@@ -1,12 +1,16 @@
 package main
 
 import (
+	_ "embed"
 	"flag"
 	"fmt"
 	"os"
 	"slices"
 	"strings"
 )
+
+//go:embed README.md
+var readme string
 
 type option struct {
 	flag  string
@@ -201,7 +205,7 @@ func parseArgs(args []string) arguments {
 	return a
 }
 
-// printUsage prints the flags with two dashes, under the name of their group.
+// printUsage prints the README followed by the flags with two dashes, under the name of their group.
 func printUsage(flags *flag.FlagSet) {
 	config := newConfig()
 	groups := append([]optionGroup{{name: "General", options: []*option{
@@ -211,6 +215,7 @@ func printUsage(flags *flag.FlagSet) {
 	}}}, config.groups()...)
 
 	var usage strings.Builder
+	usage.WriteString(readme + "\n")
 	usage.WriteString("Usage: clay [flags]\n       clay brew edit|sync|dump\n\n")
 	usage.WriteString("Option flags turn a part of the setup on, like --brew, or off, like --brew=false.\n")
 	for _, group := range groups {

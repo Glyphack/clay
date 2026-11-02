@@ -52,7 +52,7 @@ Let's start with opening apps:
 | `Hyper + J` | Open Brave Browser|
 | `Hyper + K` | Open WezTerm |
 | `Hyper + N` | Open Raycast Notes |
-| `Hyper + M` | Show a list of open windows and focus the selected one. Press again to close the list |
+| `Hyper + M` | Show a list of open windows, Chrome and Brave tabs, and WezTerm workspaces and tabs. Pick one to jump to it. Press again to close the list |
 
 Pressing the hotkey launches the application or focuses the app if it's already running.
 If an app has multiple windows pressing repeatedly will cycle through different windows of the app.
@@ -148,6 +148,12 @@ clay:map(clay.HYPER, "e", function()
 	clay.translate:toggleSelectionPopup({ from = "en", to = "nl" })
 end, "translate English to Dutch")
 ```
+
+### Dictionary
+
+Press `Hyper + P` to open an English dictionary. Type a word to see its meanings, synonyms and antonyms.
+It suggests words as you type and fixes spelling mistakes. Everything comes from the dictionaries built into macOS, so it works offline.
+Press it again to close the dictionary.
 
 ### Apps
 
